@@ -71,6 +71,28 @@ class VolunteerCampaingsController extends Controller
             return Response::Error($data,$message );
         }
      }
+     public function participation($campaing_id): JsonResponse
+     {
+        $data = [];
+        try{
+            $data = $this->campaingsService->participation($campaing_id);
+            return Response::Success($data['participation'],$data['message'] );
+        }catch(Throwable $th){
+            $message = $th->getMessage();
+            return Response::Error($data,$message );
+        }
+     }
+
+     public function show_Volunteer_participation($campaing_id){
+        $data = [];
+        try{
+            $data = $this->campaingsService->show_Volunteer_participation($campaing_id);
+            return Response::Success($data['volunteers'],$data['message'],$data['code']);
+        }catch(Throwable $th){
+            $message = $th->getMessage();
+            return Response::Error($data,$message );
+        }
+    }
 
 
 

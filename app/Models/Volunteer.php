@@ -66,4 +66,13 @@ class Volunteer extends Model
     {
         return $this->BelongsToMany(Time::class,'volunteer_availables');
     }
+
+    public function campaings()
+    {
+        return $this->belongsToMany(VolunteerCampaings::class,'participations');
+    }
+    public function participations()
+    {
+        return $this->hasMany(Participation::class, 'v_id');
+    }
 }

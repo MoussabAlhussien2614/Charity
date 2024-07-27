@@ -13,5 +13,15 @@ class Participation extends Model
         'campaing_id',
     ];
 
+    public function volunteer()
+    {
+        return $this->belongsTo(Volunteer::class, 'v_id');
+    }
+
+    public function campaing()
+    {
+        return $this->belongsTo(VolunteerCampaings::class, 'campaing_id');
+    }
+
 
 }

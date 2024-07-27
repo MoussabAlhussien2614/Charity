@@ -7,6 +7,7 @@ use App\Models\Volunteer;
 use Illuminate\Support\Facades\Storage;
 use App\Models\VolunteerCampaings;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class VolunteerCampaingsService
 {
@@ -97,16 +98,83 @@ class VolunteerCampaingsService
     }
 
 
-    // public function showSkillsFilter($request): array
-    // {
-    //     $skill = $request->skill;
+    public function participation($campaing_id): array
+    {
+        $user_id = auth()->user()->id;
+        if (!$user_id) {
+            return [
+                'participation' => null,
+                'message' => 'User not authenticated',
+            ];
+        }
+        $volunteer = Volunteer::where('user_id',$user_id)->first();
+        if (!$volunteer) {
+            return [
+                'participation' => null,
+                'message' => 'Volunteer not found for the authenticated user',
+            ];
+        }
+        $campaing = VolunteerCampaings::find($campaing_id);
+        if(!is_null($campaing)){
 
-    //     $v = VolunteerSkill::query()->get()->where('skill', '=',$skill)->all();
-    //     $message = "filtered volunteers";
-    //     $code = 200;
+        $participation = Participation::where('v_id', $volunteer->id)->where('campaing_id', $campaing->id)->first();
+        if (!$participation) {
 
-    //     return ['volunteers' => $skill,'message' => $message ,'code' => $code];
+              $participation = Participation::query()->create([
+                    'v_id' => $volunteer->id,
+                    'campaing_id' => $campaing->id,
+                ]);
+            $message = "successfuly participation";
 
-    // }
+        } else {
+            $participation = null;
+            $message = " you are already participation in this campaing";
+        }
+    }else{
+        $participation = null;
+        $message = "this campaing not exists";
+    }
+
+        return [
+            'participation' => $participation,
+            'message' => $message,
+            ];
+
+
+    }
+
+    public function show_Volunteer_participation($campaing_id): array
+    {
+        $campaing = VolunteerCampaings::find($campaing_id);
+
+        $volunteers = [];
+
+    if(!is_null($campaing)){
+
+
+        $participations = $campaing->participations;
+
+        foreach ($participations as $participation) {
+            $volunteer = Volunteer::find($participation->v_id);
+            if ($volunteer) {
+                $volunteers[] = $volunteer;
+            }
+        }
+            if(!empty($volunteers)){
+                    $message = " successfully ";
+                    $code = 200;
+                }else{
+                    $message = " no volunteers ";
+                    $code = 200;
+                }
+
+        }else {
+            $message = "this campaing not exists";
+            $code = 404;
+        }
+
+        return ['volunteers' => $volunteers, 'message' => $message, 'code' => $code];
+    }
+
 
 }

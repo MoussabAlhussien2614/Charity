@@ -20,13 +20,14 @@ class VolunteerCampaings extends Model
     ];
 
 
-    public function user()
+    public function volunteer()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsToMany(Volunteer::class,'participations');
+    }
+    public function participations()
+    {
+        return $this->hasMany(Participation::class, 'campaing_id');
     }
 
-    public function address()
-    {
-        return $this->belongsTo(Address::class);
-    }
+
 }
