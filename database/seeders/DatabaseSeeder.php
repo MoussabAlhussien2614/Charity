@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
         // ]);
 
         $this->call([
+            P_D_categorySeeder::class,
             RolePermissionSeeder::class,
             AddressSeeder::class,
             DaySeeder::class,

@@ -3,6 +3,8 @@
 use App\Http\Controllers\VolunteerController;
 use App\Http\Controllers\VolunteerCampaingsController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PDonationController;
+use App\Http\Controllers\PDCategoryController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -29,15 +31,17 @@ Route::post('/p2pregister', [AuthController::class, 'p2p_register']);
 Route::middleware(['auth:sanctum'])->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
-    Route::get('/participation/{id}', [VolunteerCampaingsController::class, 'participation']);
-
-
 });
 
-
+// campaings
 Route::get('/index_campaing', [VolunteerCampaingsController::class, 'index_campaing']);
 Route::get('/show_campaing/{id}', [VolunteerCampaingsController::class, 'show_campaing']);
 
+
+Route::middleware(['auth:sanctum', 'volunteer'])->group(function () {
+
+    Route::get('/participation/{id}', [VolunteerCampaingsController::class, 'participation']);
+});
 
 
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
@@ -46,7 +50,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::get('/show_volunteer_active', [VolunteerController::class, 'show_Volunteer_Active']);
     Route::get('/show_volunteer_no_active', [VolunteerController::class, 'show_Volunteer_No_Active']);
 
-// campaings
+    // campaings
     Route::post('/store_campaing', [VolunteerCampaingsController::class, 'store_campaing']);
     Route::post('/update_campaing/{id}', [VolunteerCampaingsController::class, 'update_campaing']);
     Route::get('/show_Volunteer_participation/{id}', [VolunteerCampaingsController::class, 'show_Volunteer_participation']);
@@ -55,4 +59,26 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/showSpecializationFilter', [VolunteerController::class, 'showSpecializationFilter']);
     Route::post('/showSkillsFilter', [VolunteerController::class, 'showSkillsFilter']);
     Route::post('/showAddressFilter', [VolunteerController::class, 'showAddressFilter']);
+
+    // P_Donation_category
+    Route::post('/store_P_D_category', [PDCategoryController::class, 'store_P_D_category']);
+    Route::post('/update_P_D_category/{id}', [PDCategoryController::class, 'update_P_D_category']);
+    Route::post('/delete_P_D_category/{id}', [PDCategoryController::class, 'delete_P_D_category']);
+    Route::get('/show_P_D_category/{id}', [PDCategoryController::class, 'show_P_D_category']);
+    Route::get('/index_P_D_category', [PDCategoryController::class, 'index_P_D_category']);
+// P_Donation
+    Route::post('/store_P_donation', [PDonationController::class, 'store_P_donation']);
+    Route::post('/store_P_donation_chairty', [PDonationController::class, 'store_P_donation_chairty']);
+    Route::get('/show_P_Donation/{id}', [PDonationController::class, 'show_P_Donation']);
+    Route::get('/index_P_Donation', [PDonationController::class, 'index_P_Donation']);
+    Route::get('/accept/{id}', [PDonationController::class, 'accept']);
+    Route::get('/refuse/{id}', [PDonationController::class, 'refuse']);
+    Route::get('/show_P_Donations_accept', [PDonationController::class, 'show_P_Donations_accept']);
+    Route::get('/show_P_Donations_wait', [PDonationController::class, 'show_P_Donations_wait']);
+    Route::get('/show_P_Donations_refuse', [PDonationController::class, 'show_P_Donations_refuse']);
+    Route::get('/show_suitable_beneficiaries', [PDonationController::class, 'show_suitable_beneficiaries']);
+
+
+
+
 });
