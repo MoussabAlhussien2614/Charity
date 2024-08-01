@@ -6,6 +6,8 @@ use App\Http\Controllers\VolunteerCampaingsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PDonationController;
 use App\Http\Controllers\PDCategoryController;
+use App\Http\Controllers\FundraisingsController;
+use App\Http\Controllers\ProgramsController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -90,5 +92,22 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::get('/allBeneficiaries',[BeneficiaryController::class, 'allBeneficiaries']);
     Route::post('/removeBeneficiaries/{id}',[BeneficiaryController::class, 'removeBeneficiaries']);
     Route::post('/updateBeneficiaries/{id}',[BeneficiaryController::class, 'updateBeneficiaries']);
+
+
+    // Fundraising
+
+    Route::post('/store_fundraising', [FundraisingsController::class, 'store_fundraising']);
+    Route::post('/update_fundraising/{id}', [FundraisingsController::class, 'update_fundraising']);
+    Route::post('/delete_fundraising/{id}', [FundraisingsController::class, 'delete_fundraising']);
+    Route::get('/show_fundraising/{id}', [FundraisingsController::class, 'show_fundraising']);
+    Route::get('/index_fundraising', [FundraisingsController::class, 'index_fundraising']);
+
+    
+    // Programs
+    Route::post('/store_program', [ProgramsController::class, 'store_program']);
+    Route::post('/update_program/{id}', [ProgramsController::class, 'update_program']);
+    Route::post('/delete_program/{id}', [ProgramsController::class, 'delete_program']);
+    Route::get('/show_program/{id}', [ProgramsController::class, 'show_program']);
+    Route::get('/index_program', [ProgramsController::class, 'index_program']);
 
 });

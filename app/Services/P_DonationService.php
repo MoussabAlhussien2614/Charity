@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Models\Participation;
 use App\Models\P_Donation;
 use Illuminate\Support\Facades\Storage;
 use App\Models\P_D_Category;
