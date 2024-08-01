@@ -98,6 +98,18 @@ class P_DonationService
 
     public function store_P_donation(Request $request): array
     {
+
+        $category = P_D_Category::find($request['category_id']);
+
+        if (!$category) {
+            // Return an error message if the category does not exist
+
+            $message = "Category not found";
+            return [
+                'donation' => null,
+                'message' => $message,
+            ];
+        }
         $donation = P_Donation::query()->create([
             'category_id'=>$request['category_id'],
             'item'=>$request['item'],
@@ -149,6 +161,15 @@ class P_DonationService
 
     public function store_P_donation_chairty(Request $request ): array
     {
+        $category = P_D_Category::find($request['category_id']);
+
+        if (!$category) {
+            // Return an error message if the category does not exist
+            return [
+                'message' => 'Category not found',
+                'error' => true
+            ];
+        }
         $donation = P_Donation::query()->create([
             'category_id'=>$request['category_id'],
             'item'=>$request['item'],
