@@ -156,7 +156,7 @@ class BeneficiaryService
 
         $beneficiaries = Beneficiary::select('beneficiaries.*')
             ->join('b_reports', 'beneficiaries.id', '=' , 'b_reports.b_id')
-            ->whereJsonContains('b_reports.aid_suggested', $aid)
+            ->whereJsonContains('b_reports.aid_suggested', $aid['aid'])
             ->get();
 
         if(!$beneficiaries->isEmpty()){
