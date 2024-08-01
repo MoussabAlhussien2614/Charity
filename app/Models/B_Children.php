@@ -9,15 +9,18 @@ class B_Children extends Model
 {
     use HasFactory;
 
+    protected $table = 'b_children';
+
     protected $fillable = [
-        'b_id',
+        'b_family_id',
         'name',
-        'birth_date',
-        'birth_place',
+        'c_birth_date',
+        'c_birth_place',
         'educational_status'
     ];
 
-    public function family(){
-        return $this->belongsTo(B_Family::class);
+    public function family()
+    {
+        return $this->belongsTo(B_Family::class, 'b_family_id');
     }
 }

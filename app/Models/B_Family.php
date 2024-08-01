@@ -9,7 +9,10 @@ class B_Family extends Model
 {
     use HasFactory;
 
+    protected $table = 'b_families';
+
     protected $fillable = [
+        'beneficiary_id',
         'partner_name',
         'partner_father_name',
         'partner_mother_name',
@@ -29,12 +32,13 @@ class B_Family extends Model
         'relatives_at_home'
     ];
 
-    public function beneficiary(){
-        return $this->belongsTo(Beneficiary::class);
+    public function beneficiary()
+    {
+        return $this->belongsTo(Beneficiary::class, 'beneficiary_id'); // Foreign key
     }
 
-    public function children(){
-        return $this->hasMany(B_Children::class);
+    public function children()
+    {
+        return $this->hasMany(B_Children::class, 'b_family_id'); // Foreign key
     }
-
 }

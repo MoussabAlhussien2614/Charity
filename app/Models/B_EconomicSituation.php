@@ -9,8 +9,10 @@ class B_EconomicSituation extends Model
 {
     use HasFactory;
 
+    protected $table = 'b_economic_situations';
+
     protected $fillable = [
-        'b_id',
+        'beneficiary_id',
         'income',
         'income_source',
         'additional_details'
@@ -18,8 +20,9 @@ class B_EconomicSituation extends Model
 
 
 
-    public function beneficiary(){
-        return $this->belongsTo(Beneficiary::class);
+    public function beneficiary()
+    {
+        return $this->belongsTo(Beneficiary::class, 'beneficiary_id'); // Foreign key
     }
 
 }

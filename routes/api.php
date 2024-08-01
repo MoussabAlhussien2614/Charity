@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BeneficiaryController;
 use App\Http\Controllers\VolunteerController;
 use App\Http\Controllers\VolunteerCampaingsController;
 use App\Http\Controllers\AuthController;
@@ -80,5 +81,14 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
 
 
 
+
+
+// Beneficiary
+    Route::post('/add_beneficiary',[BeneficiaryController::class, 'addBeneficiary']);
+    Route::get('/rateFilter',[BeneficiaryController::class, 'rateFilter']);
+    Route::post('/aidSuggestedFilter',[BeneficiaryController::class, 'aidSuggestedFilter']);
+    Route::get('/allBeneficiaries',[BeneficiaryController::class, 'allBeneficiaries']);
+    Route::post('/removeBeneficiaries/{id}',[BeneficiaryController::class, 'removeBeneficiaries']);
+    Route::post('/updateBeneficiaries/{id}',[BeneficiaryController::class, 'updateBeneficiaries']);
 
 });

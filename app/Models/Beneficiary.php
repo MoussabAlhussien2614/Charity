@@ -29,17 +29,22 @@ class Beneficiary extends Model
 
     public function family()
     {
-        return $this->hasOne(B_Family::class);
+        return $this->hasOne(B_Family::class, 'beneficiary_id');
     }
 
     public function livingSituation()
     {
-        return $this->hasOne(B_LivingSituation::class);
+        return $this->hasOne(B_LivingSituation::class, 'beneficiary_id');
     }
 
     public function economicSituation()
     {
-        return $this->hasOne(B_EconomicSituation::class);
+        return $this->hasOne(B_EconomicSituation::class, 'beneficiary_id');
+    }
+
+    public function report()
+    {
+        return $this->hasOne(B_Report::class,'b_id');
     }
 
 }

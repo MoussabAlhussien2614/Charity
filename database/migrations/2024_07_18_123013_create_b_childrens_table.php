@@ -16,8 +16,8 @@ return new class extends Migration
             $table->unsignedBigInteger('b_family_id');
             $table->foreign('b_family_id')->references('id')->on('b_families')->onDelete('cascade');
             $table->string('name');
-            $table->date('birth_date');
-            $table->string('birth_place');
+            $table->date('c_birth_date');
+            $table->string('c_birth_place');
             $table->string('educational_status');
             $table->timestamps();
         });
