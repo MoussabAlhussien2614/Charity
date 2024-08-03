@@ -33,7 +33,6 @@ class VolunteerCampaingsService
             'campaing' => $campaings,
             'message' => $message,
             ];
-
     }
 
     public function index_campaing(): array
@@ -76,6 +75,8 @@ class VolunteerCampaingsService
             if ($request->hasFile('photo')) {
                 Storage::delete($campaing->photo);
                 $photo  = $request->file('photo')->store('public/images');
+            }else{
+                $photo = $campaing->photo ;
             }
 
             $campaing->update([

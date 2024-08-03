@@ -81,6 +81,8 @@ class FundraisingService
             if ($request->hasFile('photo')) {
                 Storage::delete($fundraising->photo);
                 $photo  = $request->file('photo')->store('public/images');
+            }else {
+                $photo = $fundraising->photo ;
             }
 
             $fundraising->update([

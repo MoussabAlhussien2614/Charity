@@ -22,7 +22,7 @@ class UpdateP_D_categoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'=> 'required|string',
+            'name'=> 'string',
         ];
     }
 }

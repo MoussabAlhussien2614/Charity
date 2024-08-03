@@ -22,12 +22,12 @@ class UpdateVolunteerCampagingsRequest extends FormRequest
     public function rules(): array
     {
         return [
-                'photo'=> 'required|file',
-                'name'=> 'required|string',
-                'start_date'=> 'required|date',
-                'volunteer_needed'=> 'required|Integer',
+                'photo'=> 'file',
+                'name'=> 'string',
+                'start_date'=> 'date',
+                'volunteer_needed'=> 'Integer',
                // 'volunteer_number'=> 'required|Integer',
-                'caption'=> 'required|string',
+                'caption'=> 'string',
         ];
     }
 }

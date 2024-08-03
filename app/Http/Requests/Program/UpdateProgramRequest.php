@@ -22,9 +22,9 @@ class UpdateProgramRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'=> 'required|string',
-            'photo'=> 'required|file',
-            'caption'=> 'required|string',
+            'name'=> 'string',
+            'photo'=> 'file',
+            'caption'=> 'string',
         ];
     }
 }

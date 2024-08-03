@@ -15,7 +15,7 @@ class P_D_categorySeeder extends Seeder
     {
         $categories = [
             'clothes',
-            'medical',
+            'medicine',
             'food',
             'Electrical Tools',
         ];

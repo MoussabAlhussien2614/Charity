@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\Posts\AddPostRequest;
+use App\Http\Requests\Posts\UpdatePostRequest;
 use App\Http\Responses\Response;
 use App\Services\PostsService;
 use Illuminate\Http\Request;
@@ -53,7 +54,7 @@ class PostController extends Controller
         }
     }
 
-    public function update(AddPostRequest $request,$id){
+    public function update(UpdatePostRequest $request,$id){
         $data = [];
         try{
             $data = $this->postsService->update($request,$id);

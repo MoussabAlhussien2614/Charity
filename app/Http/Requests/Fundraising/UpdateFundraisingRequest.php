@@ -22,12 +22,12 @@ class UpdateFundraisingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name'=> 'required|string',
-            'photo'=> 'required|file',
-            'caption'=> 'required|string',
-            'start_date'=> 'required|date',
-            'end_date'=> 'required|date',
-            'goal'=> 'required|numeric',
+            'name'=> 'string',
+            'photo'=> 'file',
+            'caption'=> 'string',
+            'start_date'=> 'date',
+            'end_date'=> 'date',
+            'goal'=> 'numeric',
         ];
     }
 }

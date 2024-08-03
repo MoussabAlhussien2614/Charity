@@ -74,6 +74,8 @@ class ProgramService
             if ($request->hasFile('photo')) {
                 Storage::delete($program->photo);
                 $photo  = $request->file('photo')->store('public/images');
+            }else{
+                $photo  = $program->photo ;
             }
 
             $program->update([

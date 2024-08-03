@@ -62,6 +62,8 @@ class PostsService
                 if ($request->hasFile('image')) {
                     $imagePath = $request->file('image')->store('images', 'public');
                     $image = basename($imagePath);
+                  }else{
+                    $image = $post->image;
                 }
 
                 $post->update([

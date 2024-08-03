@@ -22,12 +22,12 @@ class UpdateP_DonationRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'category_id'=> 'required|Integer',
-            'first_name' => 'required|string|min:4',
-            'last_name'=> 'required|string|min:4',
-            'address' => 'required|string',
-            'date'=>'required|date',
-            'phone_num'=> 'required|regex:/^09\d{8}$/',
+            'category_id'=> 'Integer',
+            'first_name' => 'string|min:4',
+            'last_name'=> 'string|min:4',
+            'address' => 'string',
+            'date'=>'date',
+            'phone_num'=> 'regex:/^09\d{8}$/',
         ];
     }
 }

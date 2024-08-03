@@ -22,9 +22,9 @@ class UpdatePostRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => 'required|string',
-            'body' => 'required|string|max:500',
-            'image' => 'file|required',
+            'title' => 'string',
+            'body' => 'string|max:500',
+            'image' => 'file',
         ];
     }
 }
