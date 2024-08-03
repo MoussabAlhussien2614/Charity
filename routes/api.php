@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BeneficiaryController;
+use App\Http\Controllers\ReferOfferController;
 use App\Http\Controllers\VolunteerController;
 use App\Http\Controllers\VolunteerCampaingsController;
 use App\Http\Controllers\AuthController;
@@ -29,6 +30,10 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/volunteering', [AuthController::class, 'register']);
 Route::post('/p2pregister', [AuthController::class, 'p2p_register']);
+
+
+//Refer offer
+Route::post('/addReferOffer', [ReferOfferController::class, 'addReferOffer']);
 
 
 Route::middleware(['auth:sanctum'])->group(function () {
@@ -102,12 +107,18 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::get('/show_fundraising/{id}', [FundraisingsController::class, 'show_fundraising']);
     Route::get('/index_fundraising', [FundraisingsController::class, 'index_fundraising']);
 
-    
+
     // Programs
     Route::post('/store_program', [ProgramsController::class, 'store_program']);
     Route::post('/update_program/{id}', [ProgramsController::class, 'update_program']);
     Route::post('/delete_program/{id}', [ProgramsController::class, 'delete_program']);
     Route::get('/show_program/{id}', [ProgramsController::class, 'show_program']);
     Route::get('/index_program', [ProgramsController::class, 'index_program']);
+
+
+// Refer Beneficiary
+    Route::post('/acceptReferOffer/{id}',[ReferOfferController::class, 'acceptReferOffer']);
+    Route::post('/rejectReferOffer/{id}',[ReferOfferController::class, 'rejectReferOffer']);
+    Route::get('/showAll',[ReferOfferController::class, 'showAll']);
 
 });

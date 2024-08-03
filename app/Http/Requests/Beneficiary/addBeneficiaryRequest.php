@@ -10,10 +10,10 @@ class addBeneficiaryRequest extends FormRequest
     // Authorization logic
     public function authorize(): bool
     {
-        return true; // Allow all users to make this request, or apply your logic
+        return true;
     }
 
-    // Validation rules
+
     public function rules(): array
     {
         return [

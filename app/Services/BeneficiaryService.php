@@ -10,6 +10,7 @@ use App\Models\B_LivingSituation;
 use App\Models\B_Report;
 use App\Models\Beneficiary;
 use Illuminate\Support\Facades\DB;
+use Throwable;
 use Illuminate\Validation\ValidationException;
 use function PHPUnit\Framework\isNull;
 
@@ -121,11 +122,11 @@ class BeneficiaryService
             if ($e instanceof ValidationException) {
                 $code = 422;
                 $message = 'Validation failed! make sure you entered all the data in the right way!';
-                return ['beneficiary' => $beneficiary,'message' => $message ,'code' => $code];
+                return ['beneficiary' => null,'message' => $message ,'code' => $code];
             }
             $message = 'beneficiary was NOT created successfully!!';
             $code = 500;
-            return ['beneficiary' => $beneficiary,'message' => $message ,'code' => $code];
+            return ['beneficiary' => null,'message' => $message ,'code' => $code];
         }
 
     }
@@ -185,21 +186,57 @@ class BeneficiaryService
     }
 
 
-    //REMOVE BENEFICIARY
     public function removeBeneficiaries($id) : array
     {
 
-        $beneficiary = Beneficiary::find($id);
-        if(!is_null($beneficiary)){
-            $beneficiary->delete();
-            $message = 'beneficiary deleted!';
-            return ['beneficiary' => $beneficiary,'message' => $message ,'code' => 200];
-        }else {
-            $message = 'beneficiary does not exist!!';
-            return ['beneficiary' => null,'message' => $message ,'code' => 404];
-        }
+        DB::beginTransaction();
 
+        try {
+            $beneficiary = Beneficiary::find($id);
+
+            if (!is_null($beneficiary)) {
+                $b_family = B_Family::where('beneficiary_id', $id)->first();
+
+                if ($b_family) {
+                    $b_children = B_Children::where('b_family_id', $b_family->id)->first();
+                    $b_children->delete();
+                    $b_family->delete();
+                }
+
+                $b_livingSituation = B_LivingSituation::where('beneficiary_id', $id)->first();
+                $b_economicSituation = B_EconomicSituation::where('beneficiary_id', $id)->first();
+                $b_report = B_Report::where('b_id', $id)->first();
+
+                $b_livingSituation -> delete();
+                $b_economicSituation -> delete();
+                $b_report -> delete();
+
+                $beneficiary->delete();
+
+                $beneficiaryData = [
+                    'beneficiary:' => $beneficiary,
+                    'beneficiary family:' => $b_family,
+                    'beneficiary children:' => $b_children,
+                    'beneficiary living situation:' => $b_livingSituation,
+                    'beneficiary economic situation:' => $b_economicSituation,
+                    'report_data:' => $b_report
+                ];
+
+                DB::commit();
+
+                $message = 'Beneficiary deleted!';
+                return ['beneficiary' => $beneficiaryData, 'message' => $message, 'code' => 200];
+            } else {
+                DB::rollBack();
+                $message = 'Beneficiary does not exist!';
+                return ['beneficiary' => null, 'message' => $message, 'code' => 404];
+            }
+        } catch (Throwable $e) {
+            DB::rollBack();
+            return ['beneficiary' => null, 'message' => 'Error occurred: ' . $e->getMessage(), 'code' => 500];
+        }
     }
+
 
 
     //UPDATE BENEFICIARY
