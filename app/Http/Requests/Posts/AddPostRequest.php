@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests;
+namespace App\Http\Requests\Posts;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -23,8 +23,8 @@ class AddPostRequest extends FormRequest
     {
         return [
             'title' => 'required|string',
-            'body' => 'required|text',
-            'image' => 'string|required',
+            'body' => 'required|string|max:500',
+            'image' => 'file|required',
         ];
     }
 }

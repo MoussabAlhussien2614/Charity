@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BeneficiaryController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\ReferOfferController;
 use App\Http\Controllers\VolunteerController;
 use App\Http\Controllers\VolunteerCampaingsController;
@@ -27,38 +28,57 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+
+
+
+
+
+
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/volunteering', [AuthController::class, 'register']);
 Route::post('/p2pregister', [AuthController::class, 'p2p_register']);
-
-
-//Refer offer
-Route::post('/addReferOffer', [ReferOfferController::class, 'addReferOffer']);
-
-
 Route::middleware(['auth:sanctum'])->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
 });
 
-// campaings
+
+
+
+//Refer offer
+Route::post('/addReferOffer', [ReferOfferController::class, 'addReferOffer']);
+
+// campaigns
 Route::get('/index_campaing', [VolunteerCampaingsController::class, 'index_campaing']);
 Route::get('/show_campaing/{id}', [VolunteerCampaingsController::class, 'show_campaing']);
 
+// posts
+Route::get('/visitorShowAll', [PostController::class , 'visitorShowAll']);
 
+
+
+
+
+
+// ********** volunteer APIs ***********
 Route::middleware(['auth:sanctum', 'volunteer'])->group(function () {
 
     Route::get('/participation/{id}', [VolunteerCampaingsController::class, 'participation']);
 });
 
 
+
+
+
+
+// *********** Admin APIs ***********
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
-    ////////// admin
+
     Route::get('/active/{id}', [VolunteerController::class, 'active']);
     Route::get('/show_volunteer_active', [VolunteerController::class, 'show_Volunteer_Active']);
     Route::get('/show_volunteer_no_active', [VolunteerController::class, 'show_Volunteer_No_Active']);
 
-    // campaings
+// campaings
     Route::post('/store_campaing', [VolunteerCampaingsController::class, 'store_campaing']);
     Route::post('/update_campaing/{id}', [VolunteerCampaingsController::class, 'update_campaing']);
     Route::get('/show_Volunteer_participation/{id}', [VolunteerCampaingsController::class, 'show_Volunteer_participation']);
@@ -68,12 +88,13 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/showSkillsFilter', [VolunteerController::class, 'showSkillsFilter']);
     Route::post('/showAddressFilter', [VolunteerController::class, 'showAddressFilter']);
 
-    // P_Donation_category
+// P_Donation_category
     Route::post('/store_P_D_category', [PDCategoryController::class, 'store_P_D_category']);
     Route::post('/update_P_D_category/{id}', [PDCategoryController::class, 'update_P_D_category']);
     Route::post('/delete_P_D_category/{id}', [PDCategoryController::class, 'delete_P_D_category']);
     Route::get('/show_P_D_category/{id}', [PDCategoryController::class, 'show_P_D_category']);
     Route::get('/index_P_D_category', [PDCategoryController::class, 'index_P_D_category']);
+
 // P_Donation
     Route::post('/store_P_donation', [PDonationController::class, 'store_P_donation']);
     Route::post('/store_P_donation_chairty', [PDonationController::class, 'store_P_donation_chairty']);
@@ -99,7 +120,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/updateBeneficiaries/{id}',[BeneficiaryController::class, 'updateBeneficiaries']);
 
 
-    // Fundraising
+// Fundraising
 
     Route::post('/store_fundraising', [FundraisingsController::class, 'store_fundraising']);
     Route::post('/update_fundraising/{id}', [FundraisingsController::class, 'update_fundraising']);
@@ -108,7 +129,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::get('/index_fundraising', [FundraisingsController::class, 'index_fundraising']);
 
 
-    // Programs
+// Programs
     Route::post('/store_program', [ProgramsController::class, 'store_program']);
     Route::post('/update_program/{id}', [ProgramsController::class, 'update_program']);
     Route::post('/delete_program/{id}', [ProgramsController::class, 'delete_program']);
@@ -120,5 +141,11 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/acceptReferOffer/{id}',[ReferOfferController::class, 'acceptReferOffer']);
     Route::post('/rejectReferOffer/{id}',[ReferOfferController::class, 'rejectReferOffer']);
     Route::get('/showAll',[ReferOfferController::class, 'showAll']);
+
+// Posts
+    Route::get('/adminShowAll', [PostController::class , 'adminShowAll']);
+    Route::post('/addPost', [PostController::class , 'add']);
+    Route::post('/updatePost/{id}', [PostController::class , 'update']);
+    Route::post('/deletePost/{id}', [PostController::class , 'delete']);
 
 });
