@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BeneficiaryController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ReferOfferController;
 use App\Http\Controllers\VolunteerController;
@@ -54,6 +55,9 @@ Route::get('/show_campaing/{id}', [VolunteerCampaingsController::class, 'show_ca
 
 // posts
 Route::get('/visitorShowAll', [PostController::class , 'visitorShowAll']);
+
+//history
+Route::post('/showByYearHistory', [HistoryController::class , 'showByYear']);
 
 
 
@@ -147,5 +151,11 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/addPost', [PostController::class , 'add']);
     Route::post('/updatePost/{id}', [PostController::class , 'update']);
     Route::post('/deletePost/{id}', [PostController::class , 'delete']);
+
+// History
+    Route::get('/adminShowAllHistory', [HistoryController::class , 'adminShowAll']);
+    Route::post('/addHistoryItem', [HistoryController::class , 'add']);
+    Route::post('/updateHistoryItem/{id}', [HistoryController::class , 'update']);
+    Route::post('/deleteHistoryItem/{id}', [HistoryController::class , 'delete']);
 
 });
