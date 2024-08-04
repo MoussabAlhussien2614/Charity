@@ -185,10 +185,6 @@ class P_DonationService
             'status'=>'accept',
         ]);
         $message = "Donation created successfully";
-        return [
-            'donation' => $donation,
-            'message' => $message,
-            ];
 
             return ['donation' => $donation, 'message' => $message];
     }
@@ -203,7 +199,7 @@ class P_DonationService
 
                     $donation->update([
                         'status'=>'accept',
-                    ]);;
+                    ]);
 
                     $message = "success update";
                     $code = 200;
@@ -232,7 +228,7 @@ class P_DonationService
 
                 $donation->update([
                     'status'=>'refuse',
-                ]);;
+                ]);
 
                 $message = "success update";
                 $code = 200;
