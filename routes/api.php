@@ -164,7 +164,6 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/updatePost/{id}', [PostController::class , 'update']);
     Route::post('/deletePost/{id}', [PostController::class , 'delete']);
 
-<<<<<<< HEAD
 // program donations
 
     // index on all programs
@@ -199,12 +198,12 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
         Route::get('/show_filter_amount_fundraising_donation/{id}', [FundraisingDonationController::class, 'show_filter_amount_fundraising_donation']);
         Route::post('/show_filter_electronic_or_cash_payment_fundraising_donation/{id}', [FundraisingDonationController::class, 'show_filter_electronic_or_cash_payment_fundraising_donation']);
 
-=======
+
 // History
     Route::get('/adminShowAllHistory', [HistoryController::class , 'adminShowAll']);
     Route::post('/addHistoryItem', [HistoryController::class , 'add']);
     Route::post('/updateHistoryItem/{id}', [HistoryController::class , 'update']);
     Route::post('/deleteHistoryItem/{id}', [HistoryController::class , 'delete']);
->>>>>>> 32e4c5c71a7aa6138cbb000db0f6fda47169762b
+
 
 });
