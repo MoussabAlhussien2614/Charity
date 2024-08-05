@@ -23,8 +23,8 @@ class UpdateP_DonationRequest extends FormRequest
     {
         return [
             'category_id'=> 'Integer',
-            'first_name' => 'string|min:4',
-            'last_name'=> 'string|min:4',
+            'first_name' => 'string|min:2',
+            'last_name'=> 'string|min:2',
             'address' => 'string',
             'date'=>'date',
             'phone_num'=> 'regex:/^09\d{8}$/',

@@ -10,6 +10,8 @@ use App\Http\Controllers\PDonationController;
 use App\Http\Controllers\PDCategoryController;
 use App\Http\Controllers\FundraisingsController;
 use App\Http\Controllers\ProgramsController;
+use App\Http\Controllers\ProgramDonationController;
+use App\Http\Controllers\FundraisingDonationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -37,6 +39,16 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/volunteering', [AuthController::class, 'register']);
 Route::post('/p2pregister', [AuthController::class, 'p2p_register']);
+
+
+//  program and fundraising donations
+
+Route::post('/program_donation/{id}', [ProgramDonationController::class, 'program_donation']);
+Route::post('/fundraising_donation/{id}', [FundraisingDonationController::class, 'fundraising_donation']);
+
+
+
+
 Route::middleware(['auth:sanctum'])->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -147,5 +159,40 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/addPost', [PostController::class , 'add']);
     Route::post('/updatePost/{id}', [PostController::class , 'update']);
     Route::post('/deletePost/{id}', [PostController::class , 'delete']);
+
+// program donations
+
+    // index on all programs
+        Route::get('/index_program_donation', [ProgramDonationController::class, 'index_program_donation']);
+        Route::post('/index_filter_date_program_donation', [ProgramDonationController::class, 'index_filter_date_program_donation']);
+        Route::get('/index_filter_newest_program_donation', [ProgramDonationController::class, 'index_filter_newest_program_donation']);
+        Route::get('/index_filter_amount_program_donation', [ProgramDonationController::class, 'index_filter_amount_program_donation']);
+        Route::post('/index_filter_electronic_or_cash_payment_program_donation', [ProgramDonationController::class, 'index_filter_electronic_or_cash_payment_program_donation']);
+
+    // show on specific program
+
+        Route::get('/show_program_donation/{id}', [ProgramDonationController::class, 'show_program_donation']);
+        Route::post('/show_filter_date_program_donation/{id}', [ProgramDonationController::class, 'show_filter_date_program_donation']);
+        Route::get('/show_filter_newest_program_donation/{id}', [ProgramDonationController::class, 'show_filter_newest_program_donation']);
+        Route::get('/show_filter_amount_program_donation/{id}', [ProgramDonationController::class, 'show_filter_amount_program_donation']);
+        Route::post('/show_filter_electronic_or_cash_payment_program_donation/{id}', [ProgramDonationController::class, 'show_filter_electronic_or_cash_payment_program_donation']);
+
+
+ // Fundraisng donations
+            // index on all fundraisng
+        Route::get('/index_fundraising_donation', [FundraisingDonationController::class, 'index_fundraising_donation']);
+        Route::post('/index_filter_date_fundraising_donation', [FundraisingDonationController::class, 'index_filter_date_fundraising_donation']);
+        Route::get('/index_filter_newest_fundraising_donation', [FundraisingDonationController::class, 'index_filter_newest_fundraising_donation']);
+        Route::get('/index_filter_amount_fundraising_donation', [FundraisingDonationController::class, 'index_filter_amount_fundraising_donation']);
+        Route::post('/index_filter_electronic_or_cash_payment_fundraising_donation', [FundraisingDonationController::class, 'index_filter_electronic_or_cash_payment_fundraising_donation']);
+
+        // show on specific fundraisng
+
+        Route::get('/show_fundraising_donation/{id}', [FundraisingDonationController::class, 'show_fundraising_donation']);
+        Route::post('/show_filter_date_fundraising_donation/{id}', [FundraisingDonationController::class, 'show_filter_date_fundraising_donation']);
+        Route::get('/show_filter_newest_fundraising_donation/{id}', [FundraisingDonationController::class, 'show_filter_newest_fundraising_donation']);
+        Route::get('/show_filter_amount_fundraising_donation/{id}', [FundraisingDonationController::class, 'show_filter_amount_fundraising_donation']);
+        Route::post('/show_filter_electronic_or_cash_payment_fundraising_donation/{id}', [FundraisingDonationController::class, 'show_filter_electronic_or_cash_payment_fundraising_donation']);
+
 
 });

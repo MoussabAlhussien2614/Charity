@@ -22,5 +22,8 @@ class Fundraisings extends Model
         'current_percentage',
         'status',
     ];
-
+    public function Fundraising_donations()
+    {
+        return $this->hasMany(Fundraising_donation::class ,'fundraising_id' );
+    }
 }

@@ -17,4 +17,13 @@ class Programs extends Model
         'current_amount',
         'status',
     ];
+    // public function Program_donations()
+    // {
+    //     return $this->hasMany(Program_donation::class);
+    // }
+
+    public function Program_donations()
+    {
+        return $this->hasMany(Program_donation::class, 'program_id');
+    }
 }
