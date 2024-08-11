@@ -83,7 +83,17 @@ Route::middleware(['auth:sanctum', 'volunteer'])->group(function () {
 });
 
 
+// p_donation
+    Route::get('/show_P_D_category/{id}', [PDCategoryController::class, 'show_P_D_category']);
+    Route::get('/index_P_D_category', [PDCategoryController::class, 'index_P_D_category']);
+    Route::post('/store_P_donation', [PDonationController::class, 'store_P_donation']);
+// fundraising
 
+    Route::get('/show_fundraising/{id}', [FundraisingsController::class, 'show_fundraising']);
+    Route::get('/index_fundraising', [FundraisingsController::class, 'index_fundraising']);
+// program 
+    Route::get('/show_program/{id}', [ProgramsController::class, 'show_program']);
+    Route::get('/index_program', [ProgramsController::class, 'index_program']);
 
 
 
@@ -108,11 +118,11 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/store_P_D_category', [PDCategoryController::class, 'store_P_D_category']);
     Route::post('/update_P_D_category/{id}', [PDCategoryController::class, 'update_P_D_category']);
     Route::post('/delete_P_D_category/{id}', [PDCategoryController::class, 'delete_P_D_category']);
-    Route::get('/show_P_D_category/{id}', [PDCategoryController::class, 'show_P_D_category']);
-    Route::get('/index_P_D_category', [PDCategoryController::class, 'index_P_D_category']);
+
 
 // P_Donation
-    Route::post('/store_P_donation', [PDonationController::class, 'store_P_donation']);
+
+
     Route::post('/store_P_donation_chairty', [PDonationController::class, 'store_P_donation_chairty']);
     Route::get('/show_P_Donation/{id}', [PDonationController::class, 'show_P_Donation']);
     Route::get('/index_P_Donation', [PDonationController::class, 'index_P_Donation']);
@@ -141,22 +151,21 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/store_fundraising', [FundraisingsController::class, 'store_fundraising']);
     Route::post('/update_fundraising/{id}', [FundraisingsController::class, 'update_fundraising']);
     Route::post('/delete_fundraising/{id}', [FundraisingsController::class, 'delete_fundraising']);
-    Route::get('/show_fundraising/{id}', [FundraisingsController::class, 'show_fundraising']);
-    Route::get('/index_fundraising', [FundraisingsController::class, 'index_fundraising']);
+
 
 
 // Programs
     Route::post('/store_program', [ProgramsController::class, 'store_program']);
     Route::post('/update_program/{id}', [ProgramsController::class, 'update_program']);
     Route::post('/delete_program/{id}', [ProgramsController::class, 'delete_program']);
-    Route::get('/show_program/{id}', [ProgramsController::class, 'show_program']);
-    Route::get('/index_program', [ProgramsController::class, 'index_program']);
+
 
 
 // Refer Beneficiary
     Route::post('/acceptReferOffer/{id}',[ReferOfferController::class, 'acceptReferOffer']);
     Route::post('/rejectReferOffer/{id}',[ReferOfferController::class, 'rejectReferOffer']);
     Route::get('/showAll',[ReferOfferController::class, 'showAll']);
+    // show/{id}
 
 // Posts
     Route::get('/adminShowAll', [PostController::class , 'adminShowAll']);
