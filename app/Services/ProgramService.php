@@ -18,7 +18,8 @@ class ProgramService
 
         $photo = '';
         if ($request->hasFile('photo')) {
-            $photo  = $request->file('photo')->store('public/images');
+            $photoPath  = $request->file('photo')->store('public/images');
+           $photo =  asset('storage/' . str_replace('public/', '',  $photoPath));
         }
         $program = Programs::query()->create([
             'name'=>$request['name'],
@@ -73,7 +74,8 @@ class ProgramService
 
             if ($request->hasFile('photo')) {
                 Storage::delete($program->photo);
-                $photo  = $request->file('photo')->store('public/images');
+                $photoPath  = $request->file('photo')->store('public/images');
+                $photo =  asset('storage/' . str_replace('public/', '',  $photoPath));
             }else{
                 $photo  = $program->photo ;
             }
@@ -142,7 +144,7 @@ class ProgramService
 
             $program->current_amount += $request['amount'];
             $program->save();
-            
+
             $message = "donation created successfully";
             return [
                 'donation' => $donation,

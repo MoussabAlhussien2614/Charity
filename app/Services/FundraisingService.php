@@ -18,7 +18,8 @@ class FundraisingService
 
         $photo = '';
         if ($request->hasFile('photo')) {
-            $photo  = $request->file('photo')->store('public/images');
+            $photoPath  = $request->file('photo')->store('public/images');
+            $photo =  asset('storage/' . str_replace('public/', '',  $photoPath));
         }
         $fundraising = Fundraisings::query()->create([
             'name'=>$request['name'],
@@ -80,7 +81,8 @@ class FundraisingService
 
             if ($request->hasFile('photo')) {
                 Storage::delete($fundraising->photo);
-                $photo  = $request->file('photo')->store('public/images');
+                $photoPath  = $request->file('photo')->store('public/images');
+                $photo =  asset('storage/' . str_replace('public/', '',  $photoPath));
             }else {
                 $photo = $fundraising->photo ;
             }

@@ -16,7 +16,8 @@ class VolunteerCampaingsService
 
         $photo = '';
         if ($request->hasFile('photo')) {
-            $photo  = $request->file('photo')->store('public/images');
+            $photoPath  = $request->file('photo')->store('public/images');
+            $photo =  asset('storage/' . str_replace('public/', '',  $photoPath));
         }
         $campaings = VolunteerCampaings::query()->create([
         'photo'=>$photo,
