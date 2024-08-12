@@ -72,17 +72,7 @@ class ReferOfferRequest extends FormRequest
             'status' => 'required|string',
             'rent' => 'required|string',
             'rooms_num' => 'required|integer',
-            'house_situation' => 'required|string',
-            'aid_suggested' => ['required', 'array', 'min:1', 'max:4'], // ALI AND MOUSAAB change the max = 4 if you added a now type of aid !!
-            'aid_suggested.*' => ['required', Rule::in(['food', 'clothes', 'money', 'medicine'])],
-            'report_author' => 'required|string',
-            'team' => 'required|array',
-            'visit_starting_date' => 'required|string',
-            'visit_ending_date' => 'required|string',
-            'visit_period' => 'required|string',
-            'day' => 'required|string',
-            'date' => 'required|date',
-            'final_rate' => 'required|int'
+            'house_situation' => 'required|string'
         ];
     }
 }
