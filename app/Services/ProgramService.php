@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Storage;
 use App\Models\Program_donation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\URL;
 
 class ProgramService
 
@@ -16,14 +17,14 @@ class ProgramService
     public function store_program(Request $request): array
     {
 
-        $photo = '';
-        if ($request->hasFile('photo')) {
-            $photoPath  = $request->file('photo')->store('public/images');
-           $photo =  asset('storage/' . str_replace('public/', '',  $photoPath));
-        }
+
+        $imageName = time() .'.'. $request->photo->extension();
+        $request->photo->move(public_path('images'),$imageName);
+        $imageURL = URL::asset('images/' . $imageName);
+
         $program = Programs::query()->create([
             'name'=>$request['name'],
-            'photo'=>$photo,
+            'photo'=>$imageURL,
             'caption'=>$request['caption'],
 
         ]);
@@ -73,17 +74,17 @@ class ProgramService
         if (!is_null($program) && !empty($program)) {
 
             if ($request->hasFile('photo')) {
-                Storage::delete($program->photo);
-                $photoPath  = $request->file('photo')->store('public/images');
-                $photo =  asset('storage/' . str_replace('public/', '',  $photoPath));
+                $imageName = time() .'.'. $request->photo->extension();
+                $request->photo->move(public_path('images'),$imageName);
+                $imageURL = URL::asset('images/' . $imageName);
             }else{
-                $photo  = $program->photo ;
+                $imageURL  = $program->photo ;
             }
 
             $program->update([
 
             'name'=>$request['name'],
-            'photo'=>$photo,
+            'photo'=>$imageURL,
             'caption'=>$request['caption'],
 
             ]);

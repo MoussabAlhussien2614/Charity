@@ -22,7 +22,7 @@ class VolunteerCampagingsRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'photo'=> 'required|file',
+            'photo'=> 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'name'=> 'required|string',
             'start_date'=> 'required|date',
             'volunteer_needed'=> 'required|Integer',

@@ -23,7 +23,7 @@ class StoreProgramRequest extends FormRequest
     {
         return [
             'name'=> 'required|string',
-            'photo'=> 'required|file',
+            'photo'=> 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'caption'=> 'required|string',
         ];
     }

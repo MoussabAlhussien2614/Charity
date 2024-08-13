@@ -23,7 +23,7 @@ class UpdateFundraisingRequest extends FormRequest
     {
         return [
             'name'=> 'string',
-            'photo'=> 'file',
+            'photo'=> 'image|mimes:jpeg,png,jpg,gif|max:2048',
             'caption'=> 'string',
             'start_date'=> 'date',
             'end_date'=> 'date',

@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Storage;
 use App\Models\Fundraising_donation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\URL;
+
 
 class FundraisingService
 
@@ -16,14 +18,13 @@ class FundraisingService
     public function store_fundraising(Request $request): array
     {
 
-        $photo = '';
-        if ($request->hasFile('photo')) {
-            $photoPath  = $request->file('photo')->store('public/images');
-            $photo =  asset('storage/' . str_replace('public/', '',  $photoPath));
-        }
+        $imageName = time() .'.'. $request->photo->extension();
+        $request->photo->move(public_path('images'),$imageName);
+        $imageURL = URL::asset('images/' . $imageName);
+
         $fundraising = Fundraisings::query()->create([
             'name'=>$request['name'],
-            'photo'=>$photo,
+            'photo'=>$imageURL,
             'caption'=>$request['caption'],
             'start_date'=>$request['start_date'],
             'end_date'=>$request['end_date'],
@@ -80,17 +81,17 @@ class FundraisingService
         if (!is_null($fundraising) && !empty($fundraising)) {
 
             if ($request->hasFile('photo')) {
-                Storage::delete($fundraising->photo);
-                $photoPath  = $request->file('photo')->store('public/images');
-                $photo =  asset('storage/' . str_replace('public/', '',  $photoPath));
+                $imageName = time() .'.'. $request->photo->extension();
+                $request->photo->move(public_path('images'),$imageName);
+                $imageURL = URL::asset('images/' . $imageName);
             }else {
-                $photo = $fundraising->photo ;
+                $imageURL = $fundraising->photo ;
             }
 
             $fundraising->update([
 
                 'name'=>$request['name'],
-                'photo'=>$photo,
+                'photo'=>$imageURL,
                 'caption'=>$request['caption'],
                 'start_date'=>$request['start_date'],
                 'end_date'=>$request['end_date'],

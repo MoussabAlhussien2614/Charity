@@ -8,19 +8,19 @@ use Illuminate\Support\Facades\Storage;
 use App\Models\VolunteerCampaings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\URL;
 
 class VolunteerCampaingsService
 {
     public function store_campaing(Request $request): array
     {
 
-        $photo = '';
-        if ($request->hasFile('photo')) {
-            $photoPath  = $request->file('photo')->store('public/images');
-            $photo =  asset('storage/' . str_replace('public/', '',  $photoPath));
-        }
+        $imageName = time() .'.'. $request->photo->extension();
+        $request->photo->move(public_path('images'),$imageName);
+        $imageURL = URL::asset('images/' . $imageName);
+
         $campaings = VolunteerCampaings::query()->create([
-        'photo'=>$photo,
+        'photo'=>$imageURL,
         'name'=>$request['name'],
         'start_date'=>$request['start_date'],
         'volunteer_needed'=>$request['volunteer_needed'],
@@ -74,14 +74,15 @@ class VolunteerCampaingsService
         if (!is_null($campaing) && !empty($campaing)) {
 
             if ($request->hasFile('photo')) {
-                Storage::delete($campaing->photo);
-                $photo  = $request->file('photo')->store('public/images');
+                $imageName = time() .'.'. $request->photo->extension();
+                $request->photo->move(public_path('images'),$imageName);
+                $imageURL = URL::asset('images/' . $imageName);
             }else{
-                $photo = $campaing->photo ;
+                $imageURL = $campaing->photo ;
             }
 
             $campaing->update([
-                'photo'=>$photo,
+                'photo'=>$imageURL,
                 'name'=>$request['name'],
                 'start_date'=>$request['start_date'],
                 'volunteer_needed'=>$request['volunteer_needed'],

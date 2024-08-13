@@ -23,7 +23,7 @@ class UpdateProgramRequest extends FormRequest
     {
         return [
             'name'=> 'string',
-            'photo'=> 'file',
+            'photo'=> 'image|mimes:jpeg,png,jpg,gif|max:2048',
             'caption'=> 'string',
         ];
     }

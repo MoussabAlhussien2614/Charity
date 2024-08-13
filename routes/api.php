@@ -91,7 +91,7 @@ Route::middleware(['auth:sanctum', 'volunteer'])->group(function () {
 
     Route::get('/show_fundraising/{id}', [FundraisingsController::class, 'show_fundraising']);
     Route::get('/index_fundraising', [FundraisingsController::class, 'index_fundraising']);
-// program 
+// program
     Route::get('/show_program/{id}', [ProgramsController::class, 'show_program']);
     Route::get('/index_program', [ProgramsController::class, 'index_program']);
 
