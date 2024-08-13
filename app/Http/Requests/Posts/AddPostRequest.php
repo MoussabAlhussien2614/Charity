@@ -24,7 +24,7 @@ class AddPostRequest extends FormRequest
         return [
             'title' => 'required|string',
             'body' => 'required|string|max:500',
-            'image' => 'file|required',
+            'image'=> 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
         ];
     }
 }

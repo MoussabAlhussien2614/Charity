@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Http\Requests\History\AddHistoryRequest;
 use App\Models\History;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\URL;
 
 class HistoryService
 {
@@ -38,17 +39,14 @@ class HistoryService
     // ADD HISTORY ITEM
     public function add($request): array
     {
-        $image = '';
-
-        if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('images', 'public');
-            $image = basename($imagePath);
-        }
+        $imageName = time() .'.'. $request->image->extension();
+        $request->image->move(public_path('images'),$imageName);
+        $imageURL = URL::asset('images/' . $imageName);
 
         $year = date('Y', strtotime($request['date']));
         $post = History::create([
             'body' => $request['body'],
-            'image' => $image,
+            'image' => $imageURL,
             'date' => $year,
         ]);
 
@@ -64,18 +62,18 @@ class HistoryService
 
         try{
             if(!is_null($history)){
-                $image = '';
 
                 if ($request->hasFile('image')) {
-                    $imagePath = $request->file('image')->store('images', 'public');
-                    $image = basename($imagePath);
+                    $imageName = time() .'.'. $request->image->extension();
+                    $request->image->move(public_path('images'),$imageName);
+                    $imageURL = URL::asset('images/' . $imageName);
                 }else{
-                    $image = $history->image;
+                    $imageURL = $history->image;
                 }
 
                 $history->update([
                     'body' => $request['body'],
-                    'image' => $image,
+                    'image' => $imageURL,
                 ]);
 
                 $message = 'history item updated successfully!!';

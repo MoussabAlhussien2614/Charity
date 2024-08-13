@@ -22,7 +22,7 @@ class AddHistoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'image' => 'required|file',
+            'image'=> 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
             'body' => 'required|string',
             'date' => 'required|date_format:Y-m-d',
         ];

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Post;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\URL;
 
 class PostsService
 {
@@ -34,17 +35,14 @@ class PostsService
 
     public function add($request){
 
-        $image = '';
-
-        if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('images', 'public');
-            $image = basename($imagePath);
-        }
+        $imageName = time() .'.'. $request->image->extension();
+        $request->image->move(public_path('images'),$imageName);
+        $imageURL = URL::asset('images/' . $imageName);
 
         $post = Post::create([
             'title' => $request['title'],
             'body' => $request['body'],
-            'image' => $image,
+            'image' => $imageURL,
             'date' => now(),
         ]);
 
@@ -57,19 +55,20 @@ class PostsService
 
         try{
             if(!is_null($post)){
-                $image = '';
+                
 
                 if ($request->hasFile('image')) {
-                    $imagePath = $request->file('image')->store('images', 'public');
-                    $image = basename($imagePath);
+                    $imageName = time() .'.'. $request->image->extension();
+                    $request->image->move(public_path('images'),$imageName);
+                    $imageURL = URL::asset('images/' . $imageName);
                   }else{
-                    $image = $post->image;
+                    $imageURL = $post->image;
                 }
 
                 $post->update([
                     'title' => $request['title'],
                     'body' => $request['body'],
-                    'image' => $image,
+                    'image' => $imageURL,
                 ]);
 
                 $message = 'post updated successfully!!';

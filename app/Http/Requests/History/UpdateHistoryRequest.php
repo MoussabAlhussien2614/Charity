@@ -23,7 +23,7 @@ class UpdateHistoryRequest extends FormRequest
     {
         return [
             'body' => 'string|max:500',
-            'image' => 'file',
+            'image'=> 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ];
     }
 }
