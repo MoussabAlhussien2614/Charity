@@ -13,6 +13,8 @@ use App\Http\Controllers\FundraisingsController;
 use App\Http\Controllers\ProgramsController;
 use App\Http\Controllers\ProgramDonationController;
 use App\Http\Controllers\FundraisingDonationController;
+use App\Http\Controllers\SupportCategoryController;
+use App\Http\Controllers\SupportController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -43,7 +45,6 @@ Route::post('/p2pregister', [AuthController::class, 'p2p_register']);
 
 
 //  program and fundraising donations
-
 Route::post('/program_donation/{id}', [ProgramDonationController::class, 'program_donation']);
 Route::post('/fundraising_donation/{id}', [FundraisingDonationController::class, 'fundraising_donation']);
 
@@ -54,6 +55,13 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
 });
+
+
+// Support
+Route::get('/show_S_category/{id}', [SupportCategoryController::class, 'show_S_category']);
+Route::get('/index_S_category', [SupportCategoryController::class, 'index_S_category']);
+Route::post('/store_support', [SupportController::class, 'store_support']);
+
 
 
 
@@ -72,17 +80,6 @@ Route::get('/visitorShowAll', [PostController::class , 'visitorShowAll']);
 Route::post('/showByYearHistory', [HistoryController::class , 'showByYear']);
 
 
-
-
-
-
-// ********** volunteer APIs ***********
-Route::middleware(['auth:sanctum', 'volunteer'])->group(function () {
-
-    Route::get('/participation/{id}', [VolunteerCampaingsController::class, 'participation']);
-});
-
-
 // p_donation
     Route::get('/show_P_D_category/{id}', [PDCategoryController::class, 'show_P_D_category']);
     Route::get('/index_P_D_category', [PDCategoryController::class, 'index_P_D_category']);
@@ -95,6 +92,11 @@ Route::middleware(['auth:sanctum', 'volunteer'])->group(function () {
     Route::get('/show_program/{id}', [ProgramsController::class, 'show_program']);
     Route::get('/index_program', [ProgramsController::class, 'index_program']);
 
+// ********** volunteer APIs ***********
+Route::middleware(['auth:sanctum', 'volunteer'])->group(function () {
+
+    Route::get('/participation/{id}', [VolunteerCampaingsController::class, 'participation']);
+});
 
 
 // *********** Admin APIs ***********
@@ -213,6 +215,22 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/addHistoryItem', [HistoryController::class , 'add']);
     Route::post('/updateHistoryItem/{id}', [HistoryController::class , 'update']);
     Route::post('/deleteHistoryItem/{id}', [HistoryController::class , 'delete']);
+
+
+// Support
+        //  Support caregory
+    Route::post('/store_S_category', [SupportCategoryController::class, 'store_S_category']);
+    Route::post('/update_S_category/{id}', [SupportCategoryController::class, 'update_S_category']);
+    Route::post('/delete_S_category/{id}', [SupportCategoryController::class, 'delete_S_category']);
+
+        // supports
+    Route::get('/show_support/{id}', [SupportController::class, 'show_support']);
+    Route::get('/index_support', [SupportController::class, 'index_support']);
+    Route::get('/accept_support/{id}', [SupportController::class, 'accept_support']);
+    Route::get('/refuse_support/{id}', [SupportController::class, 'refuse_support']);
+    Route::get('/show_supports_accept', [SupportController::class, 'show_supports_accept']);
+    Route::get('/show_supports_wait', [SupportController::class, 'show_supports_wait']);
+    Route::get('/show_supports_refuse', [SupportController::class, 'show_supports_refuse']);
 
 
 });
