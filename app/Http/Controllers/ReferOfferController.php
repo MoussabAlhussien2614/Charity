@@ -37,7 +37,8 @@ class ReferOfferController extends Controller
         }
     }
 
-    public function showAll(){
+    public function showAll(): JsonResponse
+    {
         try{
 
             $data = $this->refer_service->showAll();
@@ -53,6 +54,25 @@ class ReferOfferController extends Controller
             ], 500);
         }
     }
+
+    public function showOne($id):JsonResponse
+    {
+        try{
+
+            $data = $this->refer_service->showOne($id);
+
+            return response()->json([
+                'data' => $data['data'],
+                'message' => $data['message']
+            ], $data['code']);
+        }catch(Throwable $th) {
+            return response()->json([
+                'error' => $th->getMessage(),
+                'message' => 'An error occurred while showing all the offers!'
+            ], 500);
+        }
+    }
+
 
     public function acceptReferOffer ($id,ReferBeneficiaryReportRequest $request){
         try{

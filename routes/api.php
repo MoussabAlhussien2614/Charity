@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\BeneficiaryController;
+use App\Http\Controllers\ClothingController;
+use App\Http\Controllers\FoodController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ReferOfferController;
@@ -144,12 +146,13 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::get('/rateFilter',[BeneficiaryController::class, 'rateFilter']);
     Route::post('/aidSuggestedFilter',[BeneficiaryController::class, 'aidSuggestedFilter']);
     Route::get('/allBeneficiaries',[BeneficiaryController::class, 'allBeneficiaries']);
+    Route::get('/oneBeneficiaryDetails/{id}',[BeneficiaryController::class, 'oneBeneficiaryDetails']);
+    Route::get('/searchBeneficiaryByName',[BeneficiaryController::class, 'searchBeneficiaryByName']);
     Route::post('/removeBeneficiaries/{id}',[BeneficiaryController::class, 'removeBeneficiaries']);
     Route::post('/updateBeneficiaries/{id}',[BeneficiaryController::class, 'updateBeneficiaries']);
 
 
 // Fundraising
-
     Route::post('/store_fundraising', [FundraisingsController::class, 'store_fundraising']);
     Route::post('/update_fundraising/{id}', [FundraisingsController::class, 'update_fundraising']);
     Route::post('/delete_fundraising/{id}', [FundraisingsController::class, 'delete_fundraising']);
@@ -167,6 +170,7 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::post('/acceptReferOffer/{id}',[ReferOfferController::class, 'acceptReferOffer']);
     Route::post('/rejectReferOffer/{id}',[ReferOfferController::class, 'rejectReferOffer']);
     Route::get('/showAll',[ReferOfferController::class, 'showAll']);
+    Route::get('/showOne/{id}',[ReferOfferController::class, 'showOne']);
     // show/{id}
 
 // Posts
@@ -232,5 +236,17 @@ Route::middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::get('/show_supports_wait', [SupportController::class, 'show_supports_wait']);
     Route::get('/show_supports_refuse', [SupportController::class, 'show_supports_refuse']);
 
+
+//Clothes
+    Route::post('/addClothes', [ClothingController::class , 'addClothes']);
+    Route::post('/takeClothes', [ClothingController::class , 'takeClothes']);
+    Route::get('/showAllClothes', [ClothingController::class , 'showAllClothes']);
+    Route::get('/showClothesArchive', [ClothingController::class , 'showClothesArchive']);
+
+//Food
+    Route::post('/addFood', [FoodController::class , 'addFood']);
+    Route::post('/takeFood', [FoodController::class , 'takeFood']);
+    Route::get('/showAllFood', [FoodController::class , 'showAllFood']);
+    Route::get('/showFoodArchive', [FoodController::class , 'showFoodArchive']);
 
 });

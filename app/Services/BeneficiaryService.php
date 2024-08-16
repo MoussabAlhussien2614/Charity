@@ -174,7 +174,10 @@ class BeneficiaryService
     public function allBeneficiaries() : array
     {
 
-        $beneficiaries = Beneficiary::select('beneficiaries.*')->get();
+        $beneficiaries = Beneficiary::select('beneficiaries.first_name', 'beneficiaries.father_name', 'beneficiaries.last_name', 'b_reports.aid_suggested', 'b_reports.final_rate')
+            ->join('b_reports', 'b_reports.b_id', '=', 'beneficiaries.id')
+            ->get();
+
 
         if(!$beneficiaries->isEmpty()){
             $message = 'all beneficiaries!';
@@ -186,6 +189,7 @@ class BeneficiaryService
     }
 
 
+    //REMOVE BENEFICIARY
     public function removeBeneficiaries($id) : array
     {
 
@@ -238,6 +242,34 @@ class BeneficiaryService
     }
 
 
+    //SHOW ONE BENEFICIARY WITH DETAILS
+    public function oneBeneficiaryDetails($id) : array {
+        $b = Beneficiary::query()->where('id',$id)->get()->first();
+
+        if($b){
+            $b_family = B_Family::query()->where('beneficiary_id' ,$id)->get()->first();
+            $b_children = B_Children::query()->where('b_family_id' ,$b_family->id)->get()->first();
+            $b_economic_s = B_EconomicSituation::query()->where('beneficiary_id' ,$id)->get()->first();
+            $b_living_s = B_LivingSituation::query()->where('beneficiary_id' ,$id)->get()->first();
+
+            $beneficiary = [
+                'beneficiary' => $b,
+                'family' => $b_family,
+                'children' => $b_children,
+                'economic' => $b_economic_s,
+                'living' => $b_living_s
+                ];
+
+            $message = 'beneficiary found';
+            $code = 200;
+            return ['beneficiary' => $beneficiary , 'message' => $message , 'code' => $code];
+        }else{
+            $message = 'beneficiary NOT found';
+            $code = 404;
+            return ['beneficiary' => null , 'message' => $message , 'code' => $code];
+        }
+
+    }
 
     //UPDATE BENEFICIARY
     public function updateBeneficiaries(UpdateBeneficiaryRequest $request,$id) : array
@@ -383,6 +415,58 @@ class BeneficiaryService
             $message = 'Beneficiary was NOT updated successfully!!';
             $code = 500;
             return ['beneficiary' => null, 'message' => $message, 'code' => $code];
+        }
+    }
+
+
+    // Search Beneficiary By Name
+    public function searchBeneficiaryByName($name): array
+    {
+
+        $nameParts = explode(' ', $name);
+
+        $query = Beneficiary::query();
+
+        if (count($nameParts) === 2) {
+            $firstName = $nameParts[0];
+            $lastName = $nameParts[1];
+
+            $query->where('first_name', 'like', '%' . $firstName . '%')
+                ->where('last_name', 'like', '%' . $lastName . '%');
+        } else {
+            $query->where(function ($q) use ($name) {
+                $q->where('first_name', 'like', '%' . $name . '%')
+                    ->orWhere('last_name', 'like', '%' . $name . '%');
+            });
+        }
+
+        $b = $query->first();
+
+        if ($b) {
+            $b_family = B_Family::query()->where('beneficiary_id', $b->id)->first();
+            $b_children = B_Children::query()->where('b_family_id', $b_family->id)->first();
+            $b_economic_s = B_EconomicSituation::query()->where('beneficiary_id', $b->id)->first();
+            $b_living_s = B_LivingSituation::query()->where('beneficiary_id', $b->id)->first();
+
+            $beneficiary = [
+                'beneficiary' => $b,
+                'family' => $b_family,
+                'children' => $b_children,
+                'economic' => $b_economic_s,
+                'living' => $b_living_s
+            ];
+
+            return [
+                'beneficiary' => $beneficiary,
+                'message' => 'Beneficiary found',
+                'code' => 200
+            ];
+        } else {
+            return [
+                'beneficiary' => null,
+                'message' => 'Beneficiary NOT found',
+                'code' => 404
+            ];
         }
     }
 

@@ -79,6 +79,19 @@ class BeneficiaryController extends Controller
         }
     }
 
+
+    public function oneBeneficiaryDetails($id): JsonResponse
+    {
+        $data = [];
+        try{
+            $data = $this->beneficiaryService->oneBeneficiaryDetails($id);
+            return Response::Success($data['beneficiary'],$data['message'],$data['code']);
+        }catch(Throwable $th){
+            $message = $th->getMessage();
+            return Response::Error($data,$message);
+        }
+    }
+
     public function removeBeneficiaries($id): JsonResponse
     {
         $data = [];
@@ -109,4 +122,19 @@ class BeneficiaryController extends Controller
             ], 500);
         }
     }
+
+    public function searchBeneficiaryByName(Request $request): JsonResponse
+    {
+        $name = $request->query('name'); // For query parameter
+
+        $data = [];
+        try {
+            $data = $this->beneficiaryService->searchBeneficiaryByName($name);
+            return Response::Success($data['beneficiary'], $data['message'], $data['code']);
+        } catch (Throwable $th) {
+            $message = $th->getMessage();
+            return Response::Error($data, $message);
+        }
+    }
+
 }

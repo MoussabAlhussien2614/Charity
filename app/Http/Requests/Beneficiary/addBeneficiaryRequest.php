@@ -57,7 +57,7 @@ class addBeneficiaryRequest extends FormRequest
             'income_source' => 'required|string',
             'additional_details' => 'required|string',
             'status' => 'required|string',
-            'rent' => 'required|string',
+            'rent' => 'nullable|string',
             'rooms_num' => 'required|integer',
             'house_situation' => 'required|string',
             'aid_suggested' => ['required', 'array', 'min:1', 'max:4'], // ALI AND MOUSAAB change the max = 4 if you added a now type of aid !!

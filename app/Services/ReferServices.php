@@ -128,10 +128,27 @@ class ReferServices
     // Show all the pending refer offer requests
 
     public function showAll (){
-        $offers = ReferOffer::query()->where('offer_status' , 'pending')->get()->all();
+        $offers = ReferOffer::select('refer_offers.*')->where('offer_status','pending')
+            ->get()->all();
 
         if(!empty($offers)){
-            foreach($offers as $offer){
+            $message = 'all the pending offers!';
+            $code = 200;
+            return ['data' => $offers, 'message' => $message, 'code' => $code];
+        }else{
+            $message = 'no pending offers found!';
+            $code = 404;
+
+            return ['data' => null, 'message' => $message, 'code' => $code];
+        }
+    }
+
+
+
+    public function showOne ($id){
+        $offer = ReferOffer::query()->where('id','=',$id)->get()->first();
+
+        if($offer){
                 $o_beneficiary = ReferBeneficiary::where('offer_id', $offer->id)->first();
                 $o_b_family = ReferBeneficiaryFamily::where('beneficiary_id', $o_beneficiary->id)->first();
                 $o_b_children = ReferBeneficiarychildren::where('b_family_id', $o_b_family->id)->get();
@@ -148,9 +165,8 @@ class ReferServices
                 ];
 
                 $pendingOffers[] = $Data;
-            }
 
-            $message = 'all the pending offers!';
+            $message = 'pending offers details!';
             $code = 200;
 
             return ['data' => $pendingOffers, 'message' => $message, 'code' => $code];
@@ -161,6 +177,8 @@ class ReferServices
             return ['data' => null, 'message' => $message, 'code' => $code];
         }
     }
+
+
 
     // Accept Refer Offer ... Add the records of the accepted offer to the beneficiary ...and they become a beneficiary
 
