@@ -121,18 +121,34 @@ class VolunteerCampaingsService
         if(!is_null($campaing)){
 
         $participation = Participation::where('v_id', $volunteer->id)->where('campaing_id', $campaing->id)->first();
-        if (!$participation) {
+        if (!$participation ) {
 
-              $participation = Participation::query()->create([
-                    'v_id' => $volunteer->id,
-                    'campaing_id' => $campaing->id,
-                ]);
+            if($volunteer->active == 1 ){
+
+        if($campaing->volunteer_number < $campaing->volunteer_needed){
+
+            $participation = Participation::query()->create([
+                'v_id' => $volunteer->id,
+                'campaing_id' => $campaing->id,
+            ]);
+            $campaing->volunteer_number += 1;
+            $campaing->save();
             $message = "successfuly participation";
-
-        } else {
+        }else{
             $participation = null;
-            $message = " you are already participation in this campaing";
+            $message = "the number of volunteer is complete";
         }
+
+
+
+        }else{
+            $participation = null;
+            $message = " you are not active ";
+        }
+            }else {
+                $participation = null;
+                $message = " you are already participation in this campaing ";
+            }
     }else{
         $participation = null;
         $message = "this campaing not exists";
