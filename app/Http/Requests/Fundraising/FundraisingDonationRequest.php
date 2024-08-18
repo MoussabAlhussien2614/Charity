@@ -26,7 +26,7 @@ class FundraisingDonationRequest extends FormRequest
             'last_name' => 'required|string|min:2',
             'phone_num' => 'required|regex:/^09\d{8}$/',
             'pay_method' => 'required|string|in:electronic_payment,cash_by_anybody',
-            'amount' => 'required|numeric|min:5000',
+            'amount' => 'required|numeric|min:1000',
             'Electronic_payment' => 'required_if:pay_method,electronic_payment|string|in:Syriatel_Cash,MTN_Cash|exclude_unless:pay_method,electronic_payment',
             'region_id' => 'required_if:pay_method,cash_by_anybody|integer|exclude_unless:pay_method,cash_by_anybody',
             'street' => 'required_if:pay_method,cash_by_anybody|string|exclude_unless:pay_method,cash_by_anybody',
