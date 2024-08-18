@@ -44,7 +44,7 @@ class RegisterVolunteerRequest extends FormRequest
             'from'=> 'required|date',
             'to'=> 'required|date',
             'certificate'=> 'required|string',
-            'specialization'=> 'required_if:level_name,شهادة جامعية|string|nullable',
+            'specialization'=> 'required|string|in:غير طبي,طبي',
             'graduation_rate'=> 'required|string',/// should be updated
             'organization'=> 'required|string',
             'period'=> 'required|string',
