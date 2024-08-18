@@ -151,15 +151,30 @@ class FundraisingService
             $donationData['street'] = $request['street'];
             $donationData['details'] = $request['details'];
         }
+        if( $fundraising->status == 1){
+            if($request['amount'] <= $fundraising->remaining_amount ){
+                $donation = Fundraising_donation::create($donationData);
+                $newRemainingAmount = $fundraising->remaining_amount - $request['amount'];
+                $fundraising->remaining_amount = $newRemainingAmount;
+                $fundraising->current_percentage = (($fundraising->goal - $newRemainingAmount) / $fundraising->goal) * 100;
 
-        $donation = Fundraising_donation::create($donationData);
+                    if($fundraising->remaining_amount == 0){
+                        $fundraising->status = 0;
+                        $fundraising->save();
+                    }
 
-        $newRemainingAmount = $fundraising->remaining_amount - $request['amount'];
-        $fundraising->remaining_amount = $newRemainingAmount;
-        $fundraising->current_percentage = (($fundraising->goal - $newRemainingAmount) / $fundraising->goal) * 100;
-        $fundraising->save();
 
-        $message = "donation created successfully";
+                $message = "donation created successfully";
+            }else{
+                $donation = null;
+                $message = "the amount bigger than the remaining amount  ";
+            }
+        }else{
+            $donation = null;
+            $message = "the fundraising amount is completed  ";
+        }
+
+
         return [
             'donation' => $donation,
             'message' => $message,
